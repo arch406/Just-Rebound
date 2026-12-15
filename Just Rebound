@@ -1,0 +1,39 @@
+-- Entitys --
+
+local entitylist = {
+	{
+		name = "Rebound",
+		url = "https://raw.githubusercontent.com/arch406/Just-Rebound/refs/heads/main/Rebound1",
+		chance = math.random(0.5,3.8)
+	}
+}
+
+-- Functions --
+
+local function spawnEntity(entityData)
+	pcall(function()
+		loadstring(game:HttpGet(entityData.url))()
+	end)
+end
+
+-- Main Functions --
+
+while true do
+	task.wait(Random.new():NextNumber(10,14))
+
+	if not IsSeekActive() then
+		local threads = {}
+
+		for _, entityData in ipairs(entityList) do
+			if rollChance(entityData.chance) then
+				table.insert(threads, entityData)
+			end
+		end
+
+		for _, entityData in ipairs(threads) do
+			task.spawn(function()
+				spawnEntity(entityData)
+			end)
+		end
+	end
+end
